@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,6 +24,7 @@
 .btn{padding:9px 18px;border-radius:8px;border:0.5px solid #d0d0d0;background:#fff;color:#111;font-size:14px;cursor:pointer;transition:all 0.15s;font-family:sans-serif;}
 .btn:hover{background:#f5f5f5;}.btn:active{transform:scale(0.98);}
 .btnp{background:#111;color:#fff;border-color:#111;}.btnp:hover{opacity:0.85;background:#111;}
+.btnp:disabled{opacity:0.35;cursor:not-allowed;}
 .bsm{padding:6px 12px;font-size:13px;margin-bottom:14px;}
 #ssu{padding:1rem 0;}
 .gwrap{overflow-x:auto;margin-bottom:8px;}
@@ -47,7 +49,7 @@
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 .mc{padding:20px 16px;border-radius:12px;border:0.5px solid #d0d0d0;background:#fff;cursor:pointer;text-align:center;transition:all 0.15s;}
 .mc:hover{background:#f5f5f5;}
-#si,#sg{background:#0b0b1e;color:#fff;}
+#si,#sg,#sd{background:#0b0b1e;color:#fff;}
 #si{min-height:520px;align-items:center;justify-content:center;position:relative;overflow:hidden;}
 #sg{min-height:640px;position:relative;overflow:hidden;}
 #icv,#gcv{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;}
@@ -154,6 +156,32 @@
 .leg{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;}
 .leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:#666;}
 .leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0;}
+.spbox{padding:12px;border:0.5px solid #d0d0d0;border-radius:12px;background:#fafafa;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+#ssp{padding:1rem 0;max-width:480px;}
+.sp-q{font-size:44px;font-weight:500;text-align:center;margin:18px 0;color:#111;letter-spacing:2px;}
+.sp-meta{display:flex;justify-content:space-between;font-size:12px;color:#666;margin-bottom:6px;}
+.sp-track{height:5px;background:#e0e0e0;border-radius:3px;overflow:hidden;margin-bottom:14px;}
+.sp-fill{height:100%;background:linear-gradient(90deg,#1D9E75,#5DCAA5);}
+.sp-input{width:150px;padding:12px;border-radius:12px;border:2px solid #d0d0d0;font-size:28px;text-align:center;outline:none;display:block;margin:0 auto 10px;font-family:sans-serif;}
+.sp-input:focus{border-color:#111;}
+.sp-tmr{height:4px;max-width:200px;margin:0 auto 16px;background:#eee;border-radius:2px;overflow:hidden;}
+.sp-tfill{height:100%;background:#f5c842;width:100%;}
+.llrow{display:flex;gap:8px;justify-content:center;margin-top:4px;}
+.llbtn{padding:6px 14px;border-radius:20px;border:1px solid rgba(245,200,66,0.4);background:rgba(245,200,66,0.08);color:#f5c842;font-size:12px;cursor:pointer;font-family:sans-serif;}
+.llbtn:hover{background:rgba(245,200,66,0.18);}
+.llbtn:disabled{opacity:0.25;cursor:default;}
+.lprize{font-size:13px;color:#f5c842;text-align:center;}
+#sd{min-height:640px;position:relative;overflow:hidden;}
+.duel-wrap{position:relative;z-index:1;display:flex;flex-direction:column;min-height:640px;padding:14px;gap:10px;}
+.duel-score{display:flex;justify-content:space-between;align-items:center;}
+.dsc{font-size:20px;font-weight:500;}
+.duel-q{text-align:center;font-size:46px;font-weight:500;letter-spacing:3px;margin:8px 0;}
+.dbz{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.dbtn{border-radius:16px;border:2px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#fff;font-size:20px;font-weight:500;cursor:pointer;font-family:sans-serif;min-height:120px;transition:all .15s;}
+.dbtn:hover{background:rgba(255,255,255,0.1);}
+.dbtn.win{border-color:#f5c842;background:rgba(245,200,66,0.15);}
+.dbtn:disabled{opacity:0.3;cursor:default;}
+.dmsg{text-align:center;font-size:14px;color:rgba(255,255,255,0.6);min-height:20px;}
 body{font-family:sans-serif;background:#fff;color:#111;padding:1rem;}
 </style>
 </head>
@@ -174,7 +202,11 @@ body{font-family:sans-serif;background:#fff;color:#111;padding:1rem;}
 </div>
 <div id="ssu" class="scr">
   <div style="font-size:18px;font-weight:500;color:#111;margin-bottom:4px;" id="suhd"></div>
-  <div style="font-size:13px;color:#666;margin-bottom:10px;line-height:1.6;">Tap every multiplication you can answer instantly. Leave tricky ones blank &mdash; we'll practise those.</div>
+  <div class="spbox">
+    <div style="font-size:13px;color:#111;max-width:280px;"><strong>&#9889; Placement sprint</strong><div style="font-size:12px;color:#666;margin-top:2px;">Skip the grid &mdash; a quick quiz sorts what you know automatically. Stop anytime.</div></div>
+    <button class="btnp btn" onclick="startSprint()">Start sprint</button>
+  </div>
+  <div style="font-size:13px;color:#666;margin-bottom:10px;line-height:1.6;">Or mark it yourself: tap every multiplication you can answer instantly. Leave tricky ones blank &mdash; we'll practise those.</div>
   <div class="gwrap"><table class="tt" id="sgrid"></table></div>
   <div class="leg" id="suleg">
     <div class="leg-item"><div class="leg-dot" style="background:#E1F5EE;"></div>I know this</div>
@@ -183,12 +215,25 @@ body{font-family:sans-serif;background:#fff;color:#111;padding:1rem;}
     <div class="leg-item" id="leg-nr" style="display:none;"><div class="leg-dot" style="background:#FEF3C7;"></div>Nearly mastered</div>
   </div>
   <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:0.5px solid #e0e0e0;flex-wrap:wrap;gap:8px;">
-    <span id="scnt" style="font-size:14px;color:#666;">0 marked</span>
+    <span id="scnt" style="font-size:14px;color:#666;">0 marked as known</span>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="btn" onclick="clearSu()">Clear</button>
       <button class="btn" onclick="selAll()">Select all</button>
       <button class="btnp btn" onclick="confirmSu()">I'm ready &nearr;</button>
     </div>
+  </div>
+</div>
+<div id="ssp" class="scr">
+  <div style="font-size:18px;font-weight:500;color:#111;margin-bottom:4px;" id="sphd"></div>
+  <div style="font-size:13px;color:#666;margin-bottom:12px;line-height:1.6;">Answer as fast as you can. Fast &amp; right = you know it. Slow, wrong or skipped = we'll practise it together. Stop anytime.</div>
+  <div class="sp-meta"><span id="spcnt"></span><span id="spknown"></span></div>
+  <div class="sp-track"><div class="sp-fill" id="spfill" style="width:0%"></div></div>
+  <div class="sp-q" id="spq">&mdash;</div>
+  <div class="sp-tmr"><div class="sp-tfill" id="sptf"></div></div>
+  <input type="number" id="spin" class="sp-input" inputmode="numeric" autocomplete="off" placeholder="?"/>
+  <div style="display:flex;gap:8px;justify-content:center;margin-top:6px;flex-wrap:wrap;">
+    <button class="btn" onclick="spSkip()">Don't know</button>
+    <button class="btn" onclick="spStop()">Stop &mdash; practise the rest</button>
   </div>
 </div>
 <div id="smo" class="scr">
@@ -209,8 +254,33 @@ body{font-family:sans-serif;background:#fff;color:#111;padding:1rem;}
   <div class="mgrid">
     <div class="mc" onclick="startIntro('quiz')"><div style="font-size:28px;margin-bottom:8px;">&#9889;</div><div style="font-size:15px;font-weight:500;color:#111;">Quick fire</div><div style="font-size:12px;color:#666;margin-top:4px;">4 options &middot; timer above</div></div>
     <div class="mc" onclick="startIntro('flashcard')"><div style="font-size:28px;margin-bottom:8px;">&#127908;</div><div style="font-size:15px;font-weight:500;color:#111;">Shout it out</div><div style="font-size:12px;color:#666;margin-top:4px;" id="fcSubtitle">Speak or tap &middot; memory pace</div></div>
+    <div class="mc" onclick="startIntro('ladder')"><div style="font-size:28px;margin-bottom:8px;">&#128176;</div><div style="font-size:15px;font-weight:500;color:#111;">Millionaire ladder</div><div style="font-size:12px;color:#666;margin-top:4px;">15 questions &middot; 2 lifelines</div></div>
+    <div class="mc" onclick="goDuelSu()"><div style="font-size:28px;margin-bottom:8px;">&#9876;&#65039;</div><div style="font-size:15px;font-weight:500;color:#111;">Head-to-head</div><div style="font-size:12px;color:#666;margin-top:4px;">2 players &middot; buzz &amp; steal</div></div>
   </div>
   <button class="btn" style="font-size:12px;padding:5px 12px;margin-top:12px;align-self:flex-start;" onclick="redoSu()">Redo setup</button>
+</div>
+<div id="sdsu" class="scr">
+  <div style="font-size:18px;font-weight:500;color:#111;margin-bottom:4px;">Head-to-head duel</div>
+  <div style="font-size:13px;color:#666;margin-bottom:12px;line-height:1.6;">Pick two players. First to buzz answers &mdash; get it wrong and your rival can steal. 10 questions, most points wins.</div>
+  <div id="dpick" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;"></div>
+  <div style="display:flex;gap:8px;">
+    <button class="btn" onclick="goMo()" style="flex:1;">&larr; Back</button>
+    <button class="btnp btn" id="dgo" onclick="duelStart()" style="flex:1;" disabled>Start duel &#9876;</button>
+  </div>
+</div>
+<div id="sd" class="scr">
+  <div class="duel-wrap">
+    <div class="duel-score"><span class="dsc" id="dsc1">&mdash;</span><span style="font-size:12px;color:rgba(255,255,255,0.4);" id="dqn"></span><span class="dsc" id="dsc2">&mdash;</span></div>
+    <div class="gprg"><div class="gpf" id="dpf" style="width:0%"></div></div>
+    <div class="duel-q" id="dq">&mdash;</div>
+    <div class="dmsg" id="dmsg"></div>
+    <div class="dbz" id="dbz">
+      <button class="dbtn" id="db1" onclick="dBuzz(0)">BUZZ (A)</button>
+      <button class="dbtn" id="db2" onclick="dBuzz(1)">BUZZ (L)</button>
+    </div>
+    <div class="agrid" id="dagrid" style="display:none;margin:0 auto;"></div>
+    <div style="text-align:center;"><button style="font-size:12px;color:rgba(255,255,255,0.25);background:transparent;border:none;cursor:pointer;font-family:sans-serif;" onclick="duelEnd(true)">end duel</button></div>
+  </div>
 </div>
 <div id="si" class="scr">
   <canvas id="icv"></canvas>
@@ -231,6 +301,13 @@ body{font-family:sans-serif;background:#fff;color:#111;padding:1rem;}
     </div>
     <div class="gprg"><div class="gpf" id="gpf" style="width:0%"></div></div>
     <div class="rvwrap" id="rvwrap"></div>
+    <div id="lline" style="display:none;">
+      <div class="lprize" id="lprize"></div>
+      <div class="llrow">
+        <button class="llbtn" id="ll50" onclick="ll50()">50 : 50</button>
+        <button class="llbtn" id="llfam" onclick="llFam()">&#128227; Ask the family</button>
+      </div>
+    </div>
     <div id="gmq" class="gmid" style="display:none;">
       <div id="timer-wrap">
         <svg width="72" height="72" viewBox="0 0 72 72">
@@ -258,6 +335,11 @@ body{font-family:sans-serif;background:#fff;color:#111;padding:1rem;}
       </div>
       <div id="fcBtnResult" style="display:none;width:100%;max-width:410px;text-align:center;">
         <div class="fcResultLine" id="fcResultLine"></div>
+      </div>
+      <div class="mrow" id="fcMicRow">
+        <button class="mbtn" id="mbtn" onclick="togLis()">&#127908;</button>
+        <div class="mtx" id="mtx"></div>
+        <div id="micwarn" style="display:none;font-size:12px;color:#fca5a5;"></div>
       </div>
     </div>
     <div style="text-align:center;margin-top:4px;">
@@ -299,6 +381,9 @@ body{font-family:sans-serif;background:#fff;color:#111;padding:1rem;}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getDatabase, ref, set, get, child } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 const QMAX=15;
+// v7.2: only this many facts are actively practised at once; the rest queue up
+// and are promoted as facts get mastered. Keeps progress visible for new players.
+const POOL_CAP=20;
 const ADULTS=['papa','mama'];
 const PLS=[
   {id:'papa',name:'Papa',ini:'Pa',col:'#185FA5'},
@@ -309,7 +394,8 @@ const PLS=[
 ];
 let cur='papa';
 const PD={};
-const FC_DL={papa:2200,mama:2200,ruth:5500,zoe:2200,sarah:2200};
+// v7: kids (ruth, zoe, sarah) all get the 5.5s recall window; adults keep 2.2s.
+const FC_DL={papa:2200,mama:2200,ruth:5500,zoe:5500,sarah:5500};
 PLS.forEach(p=>{PD[p.id]={cells:{},sessions:[],streak:0,lastPlayed:null,milestones:{},timerSecs:ADULTS.includes(p.id)?10:15,fcDeadline:FC_DL[p.id]||2200};});
 let gQ=[],gI=0,gSc=0,gAnswered=0,gMode='quiz',gRev=false,qT=0,sChg=[];
 let tInt=null,tV=10,mTO=null,mOn=false;
@@ -318,13 +404,16 @@ let canim=null,sessionCounter=0,currentSID=null;
 const STARS=[],PARTS=[];
 const HS=typeof localStorage!=='undefined';
 let msQ=[];
+// Millionaire ladder state
+const LP=[100,200,300,500,1000,2000,4000,8000,16000,32000,64000,125000,250000,500000,1000000];
+let ldUsed50=false,ldUsedFam=false,curAns=0,gPrize=0,gPromoted=[];
 const MS=[
-  {id:'first',icon:'\u2b50',title:'First cell mastered!',  check:pd=>mN(pd)>=1},
-  {id:'ten',  icon:'\ud83c\udfaf',title:'10 cells mastered!',   check:pd=>mN(pd)>=10},
-  {id:'tf',   icon:'\ud83c\udfc5',title:'25 cells mastered!',   check:pd=>mN(pd)>=25},
-  {id:'fifty',icon:'\ud83c\udfc6',title:'50 cells mastered!',   check:pd=>mN(pd)>=50},
-  {id:'s3',   icon:'\ud83d\udd25',title:'3-day streak!',        check:pd=>pd.streak>=3},
-  {id:'s7',   icon:'\u26a1',title:'7-day streak!',        check:pd=>pd.streak>=7},
+  {id:'first',icon:'⭐',title:'First cell mastered!',  check:pd=>mN(pd)>=1},
+  {id:'ten',  icon:'🎯',title:'10 cells mastered!',   check:pd=>mN(pd)>=10},
+  {id:'tf',   icon:'🏅',title:'25 cells mastered!',   check:pd=>mN(pd)>=25},
+  {id:'fifty',icon:'🏆',title:'50 cells mastered!',   check:pd=>mN(pd)>=50},
+  {id:'s3',   icon:'🔥',title:'3-day streak!',        check:pd=>pd.streak>=3},
+  {id:'s7',   icon:'⚡',title:'7-day streak!',        check:pd=>pd.streak>=7},
 ];
 function mN(pd){return Object.values(pd.cells).filter(d=>d.st==='m').length;}
 function practN(pd){return Object.values(pd.cells).filter(d=>d.m).length;}
@@ -332,7 +421,19 @@ function bestSc(pd){return pd.sessions.length?Math.max(...pd.sessions.map(s=>s.s
 function lastSc(pd){return pd.sessions.length?pd.sessions[pd.sessions.length-1].sc:null;}
 function pctM(pd){const c=Object.values(pd.cells).filter(d=>d.st!=='x');return c.length?Math.round(mN(pd)/c.length*100):0;}
 function dw(i,j){const a=Math.min(i,j),b=Math.max(i,j);if(a<=2||a===10||b===10)return 1;if(b<=5)return 1;if(b===11&&a<=9)return 2;if(a<=5)return 2;if(a===6&&b===6)return 2;if(a===11&&b===11)return 3;if(a>=7&&b>=8)return 4;if(a>=6)return 3;return 2;}
-function gd(key,p=cur){if(!PD[p].cells[key])PD[p].cells[key]={m:false,st:'x',cc:0,cw:0,tc:0,ta:0,rt:[],mastAt:null,ccSids:[]};return PD[p].cells[key];}
+// v7.1 CRITICAL: Firebase strips empty arrays/nulls on save, and older versions never
+// had rt/ccSids at all — so every cell must be re-hydrated on access. Without this,
+// recAns crashes on the first answer and the game freezes in every mode.
+function gd(key,p=cur){
+  let d=PD[p].cells[key];
+  if(!d)d=PD[p].cells[key]={m:false,st:'x',cc:0,cw:0,tc:0,ta:0,rt:[],mastAt:null,ccSids:[]};
+  if(!Array.isArray(d.rt))d.rt=[];
+  if(!Array.isArray(d.ccSids))d.ccSids=[];
+  if(d.mastAt===undefined)d.mastAt=null;
+  if(d.cc==null)d.cc=0;if(d.cw==null)d.cw=0;if(d.tc==null)d.tc=0;if(d.ta==null)d.ta=0;
+  if(d.q===undefined)d.q=false;
+  return d;
+}
 function stClass(key,p=cur){
   const d=PD[p].cells[key];
   if(!d||d.st==='x')return'';
@@ -345,11 +446,11 @@ function stClass(key,p=cur){
 function renderWelcome(){
   document.getElementById('pgrid').innerHTML=PLS.map(p=>{
     const pd=PD[p.id],n=practN(pd),nm=mN(pd),tot=n+nm;
-    const str=pd.streak?`\ud83d\udd25 ${pd.streak}d`:'';
+    const str=pd.streak?`🔥 ${pd.streak}d`:'';
     return`<button class="pbtn" onclick="selP('${p.id}')">
       <div class="pav" style="background:${p.col};">${p.ini}</div>
       <div class="pname">${p.name}</div>
-      <div class="pinfo">${tot?`${nm} mastered \u00b7 ${n} to go`:'New player'}</div>
+      <div class="pinfo">${tot?`${nm} mastered · ${n} to go`:'New player'}</div>
       <div class="pinfo">${str||'No streak'}</div>
     </button>`;
   }).join('');
@@ -358,7 +459,7 @@ function selP(p){
   cur=p;initAudio();
   const pd=PD[p];
   if(Object.values(pd.cells).some(d=>d.st!=='x'))goMo();
-  else{renderSetup();go('ssu');document.getElementById('suhd').textContent=`${PLS.find(x=>x.id===p).name} \u2014 what do you know?`;}
+  else{renderSetup();go('ssu');document.getElementById('suhd').textContent=`${PLS.find(x=>x.id===p).name} — what do you know?`;}
 }
 function updateStreak(p){
   const pd=PD[p],today=new Date().toDateString(),yest=new Date(Date.now()-86400000).toDateString();
@@ -389,34 +490,38 @@ function sTog(i,j){
 function updSC(){const n=Object.values(PD[cur].cells).filter(d=>d.st==='m'&&!d.m).length;document.getElementById('scnt').textContent=`${n} marked as known`;}
 function clearSu(){Object.keys(PD[cur].cells).forEach(k=>{const d=PD[cur].cells[k];if(d&&d.st==='m'&&!d.m)d.st='x';});renderSetup();}
 function selAll(){for(let i=1;i<=12;i++)for(let j=1;j<=12;j++){const k=`${i},${j}`,d=gd(k);if(d.st==='x'){d.st='m';d.m=false;}}renderSetup();}
-function confirmSu(){for(let i=1;i<=12;i++)for(let j=1;j<=12;j++){const k=`${i},${j}`,d=gd(k);if(d.st==='x'){d.st='l';d.m=true;}}const pd=PD[cur];for(const ms of MS){if(!pd.milestones[ms.id]&&ms.check(pd))pd.milestones[ms.id]=true;}save(cur);goMo();}
+function confirmSu(){for(let i=1;i<=12;i++)for(let j=1;j<=12;j++){const k=`${i},${j}`,d=gd(k);if(d.st==='x'){d.st='l';d.m=true;}}applyCap();const pd=PD[cur];for(const ms of MS){if(!pd.milestones[ms.id]&&ms.check(pd))pd.milestones[ms.id]=true;}save(cur);goMo();}
 function goSu(){renderSetup();go('ssu');}
 function redoSu(){PD[cur].cells={};save(cur);renderSetup();go('ssu');}
 function setTimer(s){PD[cur].timerSecs=s;save(cur);document.querySelectorAll('.ts-btn').forEach(b=>b.classList.remove('sel'));const btn=document.getElementById('ts'+s);if(btn)btn.classList.add('sel');}
 function goMo(){
+  applyCap();
   const pd=PD[cur],p=PLS.find(x=>x.id===cur);
   const cells=Object.values(pd.cells),counts={l:0,n:0,s:0,m:0};
-  cells.forEach(d=>{if(counts[d.st]!==undefined)counts[d.st]++;});
+  let qn=0;
+  cells.forEach(d=>{if(d.m&&d.q){qn++;return;}if(counts[d.st]!==undefined)counts[d.st]++;});
   document.getElementById('mohd').textContent=`${p.name}'s session`;
   const parts=[];
   if(counts.l)parts.push(`${counts.l} learning`);
   if(counts.n)parts.push(`${counts.n} nearly mastered`);
   if(counts.s)parts.push(`${counts.s} struggling`);
+  if(qn)parts.push(`${qn} waiting in the queue`);
   if(counts.m)parts.push(`${counts.m} mastered`);
-  document.getElementById('mosb').textContent=parts.join(' \u00b7 ')||'Ready to go';
+  document.getElementById('mosb').textContent=parts.join(' · ')||'Ready to go';
   const best=bestSc(pd),last=lastSc(pd);
   let h='';
   if(best)h+=`<div><div class="hl">Best</div><div class="hv">${best}</div></div>`;
   if(last!==null)h+=`<div><div class="hl">Last</div><div class="hv">${last}</div></div>`;
   h+=`<div><div class="hl">Mastered</div><div class="hv">${pctM(pd)}%</div></div>`;
-  if(pd.streak)h+=`<div><div class="hl">Streak</div><div class="hv">\ud83d\udd25${pd.streak}</div></div>`;
+  if(pd.streak)h+=`<div><div class="hl">Streak</div><div class="hv">🔥${pd.streak}</div></div>`;
+  if(pd.prizeBest)h+=`<div><div class="hl">Ladder best</div><div class="hv">💰${pd.prizeBest.toLocaleString()}</div></div>`;
   document.getElementById('hist').innerHTML=h||'<span style="font-size:13px;color:#999;">First session</span>';
   const others=PLS.filter(x=>x.id!==cur&&bestSc(PD[x.id])>0);
   const chal=document.getElementById('chal');
-  if(others.length){const top=others.reduce((a,b)=>bestSc(PD[a.id])>=bestSc(PD[b.id])?a:b);const tb=bestSc(PD[top.id]),myB=bestSc(pd);const v=myB>0&&myB>=tb?'You\'ve beaten it! \ud83c\udf89':'Can you beat it?';chal.innerHTML=`<strong>${top.name}</strong>'s best: ${tb} \u2014 ${v}`;chal.style.display='block';}
+  if(others.length){const top=others.reduce((a,b)=>bestSc(PD[a.id])>=bestSc(PD[b.id])?a:b);const tb=bestSc(PD[top.id]),myB=bestSc(pd);const v=myB>0&&myB>=tb?'You\'ve beaten it! 🎉':'Can you beat it?';chal.innerHTML=`<strong>${top.name}</strong>'s best: ${tb} — ${v}`;chal.style.display='block';}
   else chal.style.display='none';
   document.querySelectorAll('.ts-btn').forEach(b=>b.classList.remove('sel'));const tsEl=document.getElementById('ts'+pd.timerSecs);if(tsEl)tsEl.classList.add('sel');
-  const fcSub=document.getElementById('fcSubtitle');if(fcSub)fcSub.textContent=`Speak or tap \u00b7 ${(pd.fcDeadline/1000).toFixed(1)}s to recall`;
+  const fcSub=document.getElementById('fcSubtitle');if(fcSub)fcSub.textContent=`Speak or tap · ${(pd.fcDeadline/1000).toFixed(1)}s to recall`;
   go('smo');
 }
 function go(id){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');}
@@ -424,7 +529,7 @@ function showCmp(){
   document.getElementById('pgrid').style.display='none';document.getElementById('cmpbtn').style.display='none';document.getElementById('cmpview').style.display='block';
   document.getElementById('cmpbody').innerHTML=PLS.map(p=>{
     const pd=PD[p.id],nm=mN(pd),n=practN(pd),tot=nm+n,pct=tot?Math.round(nm/tot*100):0,best=bestSc(pd),str=pd.streak||0;
-    return`<div class="cmprow"><div class="cmpav" style="background:${p.col};">${p.ini}</div><div style="font-size:13px;font-weight:500;color:#111;min-width:50px;">${p.name}</div><div class="cmpbars"><div class="brow"><span class="blbl">Mastered</span><div class="bbar"><div class="bfil" style="width:${pct}%;background:${p.col};"></div></div><span class="bval">${pct}%</span></div><div class="brow"><span class="blbl">Best score</span><div class="bbar"><div class="bfil" style="width:${Math.min(100,best/1500*100)}%;background:${p.col};"></div></div><span class="bval">${best||'\u2014'}</span></div><div class="brow"><span class="blbl">Streak</span><div class="bbar"><div class="bfil" style="width:${Math.min(100,str/30*100)}%;background:${p.col};"></div></div><span class="bval">${str?'\ud83d\udd25'+str:'\u2014'}</span></div></div></div>`;
+    return`<div class="cmprow"><div class="cmpav" style="background:${p.col};">${p.ini}</div><div style="font-size:13px;font-weight:500;color:#111;min-width:50px;">${p.name}</div><div class="cmpbars"><div class="brow"><span class="blbl">Mastered</span><div class="bbar"><div class="bfil" style="width:${pct}%;background:${p.col};"></div></div><span class="bval">${pct}%</span></div><div class="brow"><span class="blbl">Best score</span><div class="bbar"><div class="bfil" style="width:${Math.min(100,best/1500*100)}%;background:${p.col};"></div></div><span class="bval">${best||'—'}</span></div><div class="brow"><span class="blbl">Streak</span><div class="bbar"><div class="bfil" style="width:${Math.min(100,str/30*100)}%;background:${p.col};"></div></div><span class="bval">${str?'🔥'+str:'—'}</span></div></div></div>`;
   }).join('');
 }
 function hideCmp(){document.getElementById('pgrid').style.display='grid';document.getElementById('cmpbtn').style.display='';document.getElementById('cmpview').style.display='none';}
@@ -444,15 +549,37 @@ let iCv,iCtx,gCv,gCtx;
 function startAnim(w){stopAnim();initSt();if(w==='i'){iCv=document.getElementById('icv');iCtx=iCv&&iCv.getContext('2d');}else{gCv=document.getElementById('gcv');gCtx=gCv&&gCv.getContext('2d');}function loop(){if(w==='i')dFrame(iCv,iCtx);else dFrame(gCv,gCtx);canim=requestAnimationFrame(loop);}loop();}
 function stopAnim(){if(canim){cancelAnimationFrame(canim);canim=null;}}
 function burst(x,y){if(!gCv)return;for(let i=0;i<18;i++){const a=Math.random()*Math.PI*2,sp=Math.random()*7+2;PARTS.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-3,r:Math.random()*4+1,l:1,c:'#f5c842'});}}
+// ── Voice input (v7 rebuild): mic button lives in the flashcard screen, speech only
+// evaluated while a flashcard is in the 'ready' phase. Correct spoken answer = auto-advance.
 function initSpeech(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  const w=document.getElementById('micwarn');
-  if(!SR){hasSpeech=false;if(w){w.style.display='block';w.textContent='Voice needs Chrome or Edge';}document.getElementById('mbtn').style.opacity='0.4';return;}
+  const w=document.getElementById('micwarn'),mb=document.getElementById('mbtn');
+  if(!SR){hasSpeech=false;if(w){w.style.display='block';w.textContent='Voice needs Chrome or Edge — tap "I have it!" instead';}if(mb)mb.style.opacity='0.4';return;}
   hasSpeech=true;if(recog)return;
   recog=new SR();recog.continuous=false;recog.interimResults=true;recog.lang='en-US';
-  recog.onresult=e=>{let tx='';for(const r of e.results)tx+=r[0].transcript;const el=document.getElementById('mtx');if(el)el.textContent=tx;const n=parseSp(tx);if(n!==null&&gQ[gI]){const[i,j]=gQ[gI].key.split(',').map(Number);if(n===i*j){stopLis();stopFcTmr();revFcAns();setTimeout(()=>fcAns(true),600);}}};
+  recog.onresult=e=>{
+    if(gMode!=='flashcard'||fcPhase!=='ready')return;
+    let tx='';for(const r of e.results)tx+=r[0].transcript;
+    const el=document.getElementById('mtx');if(el)el.textContent=`"${tx.trim()}"`;
+    const n=parseSp(tx);
+    if(n!==null&&gQ[gI]){
+      const[i,j]=gQ[gI].key.split(',').map(Number);
+      if(n===i*j){stopFcTmr();revFcAns(n);setTimeout(()=>fcAns(true,Date.now()-fcStart),600);}
+    }
+  };
   recog.onerror=()=>stopLis();
   recog.onend=()=>{if(lis)try{recog.start();}catch(e){}};
+}
+// Show the "heard it, correct" state on the flashcard before advancing.
+function revFcAns(n){
+  fcPhase='result';
+  document.getElementById('fcBtnReady').style.display='none';
+  document.getElementById('fcBtnInput').style.display='none';
+  const{key}=gQ[gI],[i,j]=key.split(',').map(Number);
+  const rline=document.getElementById('fcResultLine');
+  rline.className='fcResultLine ok';
+  rline.textContent=`✓ Heard ${n} — ${i} × ${j} = ${i*j}`;
+  document.getElementById('fcBtnResult').style.display='block';
 }
 function parseSp(t){
   t=t.toLowerCase().trim();
@@ -475,8 +602,9 @@ function parseSp(t){
   }
   return n;
 }
-function startLis(e){if(e&&e.preventDefault)e.preventDefault();if(!hasSpeech)return;lis=true;document.getElementById('mbtn').classList.add('on');document.getElementById('mtx').textContent='Listening...';try{if(recog)recog.start();}catch(err){}}
-function stopLis(){lis=false;document.getElementById('mbtn').classList.remove('on');try{if(recog)recog.stop();}catch(e){}}
+function startLis(e){if(e&&e.preventDefault)e.preventDefault();if(!hasSpeech)return;lis=true;const mb=document.getElementById('mbtn');if(mb)mb.classList.add('on');const mt=document.getElementById('mtx');if(mt)mt.textContent='Listening...';try{if(recog)recog.start();}catch(err){}}
+function stopLis(){lis=false;const mb=document.getElementById('mbtn');if(mb)mb.classList.remove('on');try{if(recog)recog.stop();}catch(e){}}
+function togLis(){initSpeech();if(!hasSpeech)return;if(lis)stopLis();else startLis();}
 function startIntro(mode){
   gMode=mode;go('si');startAnim('i');
   document.getElementById('ipl').textContent=`${PLS.find(x=>x.id===cur).name}'s Challenge`;
@@ -502,8 +630,25 @@ function wrongs(i,j,n){
   while(s.size<n&&t++<100){const x=c+(0|Math.random()*20)-10;if(x>0&&x!==c)s.add(x);}
   return shuf([...s]);
 }
+// v7.2: bounded working set. Keeps at most POOL_CAP facts active (d.q=false);
+// everything else in the practice pool waits (d.q=true). Promotion priority:
+// facts already in progress, then struggling, then easiest-first new facts.
+// Returns the keys newly promoted from the queue.
+function applyCap(p=cur){
+  const cells=PD[p].cells,practice=[];
+  for(const k in cells){const d=gd(k,p);if(d.m)practice.push([k,d]);}
+  const sc=([k,d])=>{const[i,j]=k.split(',').map(Number);let v=dw(i,j)*10+(i*j)/150;if(d.st==='s')v-=100;if(d.ta>0)v-=50;return v;};
+  practice.sort((a,b)=>sc(a)-sc(b));
+  const newly=[];
+  practice.forEach(([k,d],idx)=>{
+    const active=idx<POOL_CAP;
+    if(active&&d.q)newly.push(k);
+    d.q=!active;
+  });
+  return newly;
+}
 function buildQ(){
-  const ks=Object.keys(PD[cur].cells),act=ks.filter(k=>PD[cur].cells[k]&&PD[cur].cells[k].m);
+  const ks=Object.keys(PD[cur].cells),act=ks.filter(k=>{const d=PD[cur].cells[k];return d&&d.m&&!d.q;});
   const mast=ks.filter(k=>PD[cur].cells[k]&&PD[cur].cells[k].st==='m'&&!PD[cur].cells[k].m);
   const pool=[];
   // Normal case: active pool + 12% memory-check rotation from mastered facts.
@@ -524,10 +669,22 @@ function buildQ(){
   }
   return[];
 }
+// Ladder: 15 questions from easiest to hardest, sampled evenly across the
+// difficulty-sorted full grid (difficulty = empirical weight + player's own struggle state).
+function buildLadderQ(){
+  const ks=[];for(let i=1;i<=12;i++)for(let j=1;j<=12;j++)ks.push(`${i},${j}`);
+  const stW={m:0,n:1,l:2,s:3};
+  const scored=ks.map(k=>{const[i,j]=k.split(',').map(Number);const d=PD[cur].cells[k];const sw=(d&&d.st!=='x')?stW[d.st]:1.5;return{key:k,sc:dw(i,j)+sw*1.5+Math.random()*0.8};});
+  scored.sort((a,b)=>a.sc-b.sc);
+  const out=[];
+  for(let q=0;q<15;q++){const idx=Math.floor(q*(scored.length-1)/14);out.push({key:scored[idx].key,isRev:false});}
+  return out;
+}
 function launchGame(){
   currentSID=++sessionCounter;
   PARTS.length=0;
-  gQ=buildQ();
+  applyCap();
+  gQ=gMode==='ladder'?buildLadderQ():buildQ();
   if(!gQ.length){
     stopAnim();
     alert('No facts in the practice pool yet.\n\nClick "Edit setup" to choose which times tables to practise, or click "Switch player" to pick someone else.');
@@ -535,10 +692,14 @@ function launchGame(){
   }
   gI=0;gSc=0;gAnswered=0;sChg=[];msQ=[];
   go('sg');
-  document.getElementById('gmq').style.display=gMode==='quiz'?'flex':'none';
+  document.getElementById('gmq').style.display=(gMode==='quiz'||gMode==='ladder')?'flex':'none';
   document.getElementById('gmf').style.display=gMode==='flashcard'?'flex':'none';
   document.getElementById('mso').style.display='none';
   document.getElementById('gpl').textContent=PLS.find(x=>x.id===cur).name;
+  const lline=document.getElementById('lline');
+  lline.style.display=gMode==='ladder'?'block':'none';
+  if(gMode==='ladder'){ldUsed50=false;ldUsedFam=false;gPrize=0;document.getElementById('ll50').disabled=false;document.getElementById('llfam').disabled=false;document.getElementById('gsc').textContent='0';}
+  if(gMode==='flashcard'){initSpeech();}
   const T=PD[cur].timerSecs;
   const tw=document.getElementById('timer-wrap');
   tw.style.display=T>0?'block':'none';
@@ -547,20 +708,22 @@ function launchGame(){
   try{const el=document.getElementById('sg');if(el.requestFullscreen)el.requestFullscreen().catch(()=>{});}catch(e){}
   showQ();
 }
-function recAns(key,ok,ms,isRev){
-  const d=gd(key),from=d.st;
+// v7: recAns takes an explicit player (defaults to current) so duel mode can
+// credit whichever player answered. Session-change chips only track the current player.
+function recAns(key,ok,ms,isRev,p=cur){
+  const d=gd(key,p),from=d.st;
   d.ta++;
-  if(ok){d.tc++;d.cc++;d.cw=0;if(ms&&gMode==='quiz'){d.rt.push(ms);if(d.rt.length>5)d.rt.shift();}if(!d.ccSids.includes(currentSID))d.ccSids.push(currentSID);}
+  if(ok){d.tc++;d.cc++;d.cw=0;if(typeof ms==='number'&&ms>0){d.rt.push(ms);if(d.rt.length>5)d.rt.shift();}if(!d.ccSids.includes(currentSID))d.ccSids.push(currentSID);}
   else{d.cc=0;d.cw++;d.ccSids=[];}
   const avg=d.rt.length?d.rt.reduce((a,b)=>a+b)/d.rt.length:null;
-  const fast=gMode!=='quiz'||avg===null||avg<6000;
+  const fast=avg===null||avg<6000;
   let ns=d.st;
   if(d.cc>=3&&fast&&d.ccSids.length>=2){ns='m';d.m=false;d.mastAt=Date.now();}
   else if(d.cc>=3&&fast&&d.ccSids.length===1){ns='n';d.m=true;}
   else if(d.cw>=2||(d.ta>=5&&d.tc/d.ta<0.4)){ns='s';d.m=true;}
   else if(isRev&&!ok){ns='l';d.m=true;d.cc=0;d.ccSids=[];}
   if(ns==='n'&&d.cc===0)ns='l';
-  d.st=ns;if(ns!==from)sChg.push({key,from,to:ns});
+  d.st=ns;if(p===cur&&ns!==from)sChg.push({key,from,to:ns});
 }
 const CIRC=188.5;
 function startTmr(ans,secs){
@@ -570,28 +733,44 @@ function startTmr(ans,secs){
   tInt=setInterval(()=>{tV--;tr.style.strokeDashoffset=CIRC*(1-tV/secs);tt.textContent=tV;if(tV<=3)tr.style.stroke='#ef4444';sTick();if(tV<=0){clearInterval(tInt);onTO(ans);}},1000);
 }
 function stopTmr(){clearInterval(tInt);tInt=null;}
-function onTO(ans){sNG();gAnswered++;recAns(gQ[gI].key,false,null,gQ[gI].isRev);document.querySelectorAll('.qo').forEach(b=>{b.onclick=null;if(+b.textContent===ans)b.classList.add('ok');});gI++;save(cur);setTimeout(showQ,1200);}
+// v7: a timeout is the same knowledge gap as a wrong answer — it now runs the
+// same Look-Copy-Compare correction loop instead of skipping straight on.
+function onTO(ans){
+  sNG();gAnswered++;
+  const{key,isRev}=gQ[gI],[i,j]=key.split(',').map(Number);
+  recAns(key,false,null,isRev);
+  document.querySelectorAll('.qo').forEach(b=>{b.onclick=null;if(+b.textContent===ans)b.classList.add('ok');});
+  gI++;save(cur);
+  if(gMode==='ladder'){setTimeout(()=>startCCC(i,j,ans,()=>ladderEnd()),900);return;}
+  setTimeout(()=>startCCC(i,j,ans,()=>{
+    if(chkMs())document.getElementById('mso').dataset.next='next';
+    else setTimeout(showQ,400);
+  }),900);
+}
 function showQ(){
   if(gI>=gQ.length){endSess();return;}
   const{key,isRev}=gQ[gI],[i,j]=key.split(',').map(Number),ans=i*j;
   document.getElementById('gqn').textContent=`Q ${gI+1}/${gQ.length}`;
   document.getElementById('gpf').style.width=Math.round(gI/gQ.length*100)+'%';
-  document.getElementById('rvwrap').innerHTML=isRev?'<span class="rvb">\u21bb Memory check</span>':'';
+  document.getElementById('rvwrap').innerHTML=isRev?'<span class="rvb">↻ Memory check</span>':'';
   qT=Date.now();
-  if(gMode==='quiz'){
-    document.getElementById('qbig').textContent=`${i} \u00d7 ${j}`;
+  if(gMode==='quiz'||gMode==='ladder'){
+    curAns=ans;
+    document.getElementById('qbig').textContent=`${i} × ${j}`;
     const qc=document.getElementById('qcard');qc.style.animation='none';void qc.offsetWidth;qc.style.animation='';
     document.getElementById('agrid').innerHTML=wrongs(i,j,4).map((o,k)=>`<button class="qo d${k+1}" onclick="ansQ(this,${o},${ans})">${o}</button>`).join('');
+    if(gMode==='ladder')document.getElementById('lprize').textContent=`Question ${gI+1} of 15 · playing for ${LP[gI].toLocaleString()} pts`;
     const T=PD[cur].timerSecs;if(T>0)startTmr(ans,T);
   }else{
     stopFcTmr();
     fcPhase='ready';
-    document.getElementById('fcq').textContent=`${i} \u00d7 ${j}`;
+    document.getElementById('fcq').textContent=`${i} × ${j}`;
     document.getElementById('fchint').textContent='click when you have the answer';
     document.getElementById('fcBtnReady').style.display='block';
     document.getElementById('fcBtnInput').style.display='none';
     document.getElementById('fcBtnResult').style.display='none';
     const inp=document.getElementById('fcInput');if(inp){inp.value='';inp.classList.remove('ng');}
+    const mt=document.getElementById('mtx');if(mt)mt.textContent=lis?'Listening...':'';
     startFcTmr();
   }
 }
@@ -603,7 +782,13 @@ function ansQ(btn,chosen,correct){
   if(ok){btn.classList.add('ok');gSc++;sOK();const r=btn.getBoundingClientRect(),gr=gCv&&gCv.getBoundingClientRect();if(gr)burst(r.left+r.width/2-gr.left,r.top+r.height/2-gr.top);}
   else{btn.classList.add('ng');sNG();document.querySelectorAll('.qo').forEach(b=>{if(+b.textContent===correct)b.classList.add('ok');});}
   recAns(key,ok,ms,isRev);gI++;save(cur);
-  const sc=document.getElementById('gsc');sc.classList.remove('bump');void sc.offsetWidth;sc.textContent=gSc*100;if(ok)sc.classList.add('bump');
+  const sc=document.getElementById('gsc');sc.classList.remove('bump');void sc.offsetWidth;
+  if(gMode==='ladder'){
+    if(ok){sc.textContent=LP[gI-1].toLocaleString();sc.classList.add('bump');if(gI>=gQ.length)setTimeout(ladderWin,900);else setTimeout(showQ,900);}
+    else setTimeout(()=>startCCC(qi,qj,correct,()=>ladderEnd()),700);
+    return;
+  }
+  sc.textContent=gSc*100;if(ok)sc.classList.add('bump');
   // On wrong: delay to let the kid see the flash, then run CCC. After CCC, check milestones and advance.
   if(!ok){
     setTimeout(()=>startCCC(qi,qj,correct,()=>{
@@ -615,16 +800,44 @@ function ansQ(btn,chosen,correct){
     else setTimeout(showQ,900);
   }
 }
+// Millionaire ladder end states. Safety nets at Q5 (1,000) and Q10 (32,000).
+function ladderEnd(){
+  const n=gI; // gI already advanced past the failed question, so n = failed question number
+  const w=n>10?LP[9]:n>5?LP[4]:0;
+  gPrize=w;
+  msQ.push({icon:'💰',title:w>0?`You walk away with ${w.toLocaleString()} pts`:'No winnings this time — climb again!'});
+  endSess();
+}
+function ladderWin(){
+  gPrize=1000000;
+  msQ.push({icon:'👑',title:'MILLIONAIRE! 1,000,000 pts!'});
+  sFan();
+  endSess();
+}
+// Lifeline: hide two wrong options.
+function ll50(){
+  if(ldUsed50||gMode!=='ladder')return;
+  ldUsed50=true;document.getElementById('ll50').disabled=true;
+  const os=[...document.querySelectorAll('#agrid .qo')].filter(b=>+b.textContent!==curAns&&b.style.visibility!=='hidden');
+  shuf(os).slice(0,2).forEach(b=>{b.style.visibility='hidden';b.onclick=null;});
+}
+// Lifeline: pause pressure — banner plus a fresh generous timer.
+function llFam(){
+  if(ldUsedFam||gMode!=='ladder')return;
+  ldUsedFam=true;document.getElementById('llfam').disabled=true;
+  document.getElementById('rvwrap').innerHTML='<span class="rvb">📣 Ask the family!</span>';
+  if(PD[cur].timerSecs>0)startTmr(curAns,30);
+}
 // Cover-Copy-Compare: error-correction loop after a wrong answer.
 // Phase 0 LOOK: show i x j = ans for 2s. Phase 1 COPY: ask kid to type the answer from memory.
 // Phase 2 COMPARE: show their attempt vs the real answer, then resume the session.
-let cccState=0,cccI=0,cccJ=0,cccAns=0,cccDone=null,cccTmr=null;
+let cccState=0,cccI=0,cccJ=0,cccAns=0,cccDone=null,cccTmr=null,cccDeb=null;
 function startCCC(i,j,ans,done){
   cccI=i;cccJ=j;cccAns=ans;cccDone=done;cccState=0;
   const o=document.getElementById('ccc');
   document.getElementById('ccc-step').textContent='LOOK';
-  document.getElementById('ccc-hint').textContent='study it \u2014 you\u2019ll type it next';
-  document.getElementById('ccc-fact').textContent=`${i} \u00d7 ${j} = ${ans}`;
+  document.getElementById('ccc-hint').textContent='study it — you’ll type it next';
+  document.getElementById('ccc-fact').textContent=`${i} × ${j} = ${ans}`;
   document.getElementById('ccc-fact').style.display='block';
   document.getElementById('ccc-input-wrap').style.display='none';
   document.getElementById('ccc-compare').style.display='none';
@@ -638,15 +851,18 @@ function cccCopy(){
   document.getElementById('ccc-step').textContent='COPY';
   document.getElementById('ccc-hint').textContent='type the answer from memory';
   document.getElementById('ccc-fact').style.display='none';
-  document.getElementById('ccc-prompt').textContent=`${cccI} \u00d7 ${cccJ} = ?`;
+  document.getElementById('ccc-prompt').textContent=`${cccI} × ${cccJ} = ?`;
   const inp=document.getElementById('ccc-input');
   inp.value='';
   document.getElementById('ccc-input-wrap').style.display='block';
   setTimeout(()=>inp.focus(),50);
   inp.onkeydown=e=>{if(e.key==='Enter')cccSubmit();};
-  inp.oninput=e=>{if(e.target.value.length>=String(cccAns).length)setTimeout(cccSubmit,150);};
+  // v7.1: debounced auto-submit — fires 650ms after the last keystroke once enough
+  // digits are typed, so a slipped key can still be corrected.
+  inp.oninput=e=>{if(cccDeb){clearTimeout(cccDeb);cccDeb=null;}if(e.target.value.length>=String(cccAns).length)cccDeb=setTimeout(cccSubmit,650);};
 }
 function cccSubmit(){
+  if(cccDeb){clearTimeout(cccDeb);cccDeb=null;}
   if(cccState!==1)return;
   const inp=document.getElementById('ccc-input');
   const got=parseInt(inp.value,10);
@@ -656,7 +872,7 @@ function cccSubmit(){
   document.getElementById('ccc-input-wrap').style.display='none';
   document.getElementById('ccc-step').textContent='COMPARE';
   const ok=got===cccAns;
-  document.getElementById('ccc-hint').textContent=ok?'nice \u2014 you\u2019ve got it':'look carefully at the difference';
+  document.getElementById('ccc-hint').textContent=ok?'nice — you’ve got it':'look carefully at the difference';
   const cmp=document.getElementById('ccc-compare');
   cmp.innerHTML=`<div><div class="c-lbl">YOU WROTE</div><div class="c-got${ok?' ok':''}">${got}</div></div><div><div class="c-lbl">CORRECT</div><div class="c-right">${cccAns}</div></div>`;
   cmp.style.display='flex';
@@ -711,7 +927,7 @@ function fcSubmitAns(){
   document.getElementById('fcBtnInput').style.display='none';
   const rline=document.getElementById('fcResultLine');
   rline.className='fcResultLine '+(ok?'ok':'ng');
-  rline.textContent=ok?`\u2713 Correct \u2014 ${qi} \u00d7 ${qj} = ${correct}`:`\u2717 Not quite \u2014 you wrote ${got}`;
+  rline.textContent=ok?`✓ Correct — ${qi} × ${qj} = ${correct}`:`✗ Not quite — ${qi} × ${qj} = ${correct} (you wrote ${got})`;
   document.getElementById('fcBtnResult').style.display='block';
   fcAns(ok,fcThinkMs,got);
 }
@@ -720,10 +936,10 @@ function fcTimeout(){
   stopFcTmr();
   fcPhase='result';
   document.getElementById('fcBtnReady').style.display='none';
-  document.getElementById('fchint').textContent='time\u2019s up';
+  document.getElementById('fchint').textContent='time’s up';
   const rline=document.getElementById('fcResultLine');
   rline.className='fcResultLine ng';
-  rline.textContent='\u2717 Time\u2019s up \u2014 out of memory range';
+  rline.textContent='✗ Time’s up — let’s practise this one';
   document.getElementById('fcBtnResult').style.display='block';
   setTimeout(()=>fcAns(false,null,null),700);
 }
@@ -749,15 +965,20 @@ function fcAns(ok,ms,gotNum){
 function endSess(){
   stopTmr();stopFcTmr();stopBg();stopAnim();if(lis)stopLis();
   try{if(document.exitFullscreen&&document.fullscreenElement)document.exitFullscreen();}catch(e){}
-  updateStreak(cur);
   const pd=PD[cur];
   const prevBest=bestSc(pd);
-  pd.sessions.push({ts:Date.now(),sc:gSc*100,total:gQ.length,mode:gMode});
-  if(pd.sessions.length>10)pd.sessions.shift();
-  if(gAnswered===gQ.length&&gSc===gQ.length&&gQ.length>0&&!pd.milestones.perfect){pd.milestones.perfect=true;msQ.push({icon:'\ud83d\udcab',title:'Perfect session!'});}
+  if(gAnswered>0){
+    updateStreak(cur);
+    pd.sessions.push({ts:Date.now(),sc:gSc*100,total:gQ.length,mode:gMode});
+    if(pd.sessions.length>10)pd.sessions.shift();
+    if(gMode==='ladder')pd.prizeBest=Math.max(pd.prizeBest||0,gPrize);
+  }
+  if(gAnswered===gQ.length&&gSc===gQ.length&&gQ.length>0&&!pd.milestones.perfect){pd.milestones.perfect=true;msQ.push({icon:'💫',title:'Perfect session!'});}
+  gPromoted=applyCap();
   chkMs();save(cur);
   pd._prevBest=prevBest;
-  if(document.getElementById('mso').style.display==='flex'||msQ.length){if(msQ.length)showNextMs();document.getElementById('mso').dataset.next='result';}
+  const msoEl=document.getElementById('mso');
+  if(msoEl.style.display==='flex'||msQ.length){if(msQ.length&&msoEl.style.display!=='flex')showNextMs();msoEl.dataset.next='result';}
   else showRes();
 }
 function chkMs(){
@@ -771,26 +992,27 @@ function dismissMs(){const mso=document.getElementById('mso');mso.style.display=
 function showRes(){
   const pd=PD[cur],tot=gQ.length,pct=tot?Math.round(gSc/tot*100):0;
   document.getElementById('rbig').textContent=`${gSc} / ${tot}`;
-  const msgs=['Keep going \ud83d\udcaa','Getting there \ud83d\udcc8','Good work \u2b50','Excellent \u2b50\u2b50','Perfect! \ud83c\udfc6'];
-  document.getElementById('rmsg').textContent=msgs[Math.min(4,Math.floor(pct/21))];
+  const msgs=['Keep going 💪','Getting there 📈','Good work ⭐','Excellent ⭐⭐','Perfect! 🏆'];
+  document.getElementById('rmsg').textContent=msgs[(tot>0&&gSc===tot)?4:Math.min(3,Math.floor(pct/25))];
   const thisSc=gSc*100,prevBest=pd._prevBest||0;
   const pbn=document.getElementById('pbnote');
-  if(thisSc>0&&thisSc>prevBest){pbn.textContent=`New personal best \u2014 ${thisSc}! \ud83c\udf89`;pbn.style.display='block';}else pbn.style.display='none';
+  if(thisSc>0&&thisSc>prevBest){pbn.textContent=`New personal best — ${thisSc}! 🎉`;pbn.style.display='block';}else pbn.style.display='none';
   document.getElementById('rhist').innerHTML=`
-    <div class="rhi"><div class="rhl">Best</div><div class="rhv">${bestSc(pd)||'\u2014'}</div></div>
+    <div class="rhi"><div class="rhl">Best</div><div class="rhv">${bestSc(pd)||'—'}</div></div>
     <div class="rhi"><div class="rhl">This session</div><div class="rhv">${thisSc}</div></div>
     <div class="rhi"><div class="rhl">Mastered</div><div class="rhv">${pctM(pd)}%</div></div>
-    <div class="rhi"><div class="rhl">Streak</div><div class="rhv">${pd.streak?'\ud83d\udd25'+pd.streak:'\u2014'}</div></div>`;
+    <div class="rhi"><div class="rhl">Streak</div><div class="rhv">${pd.streak?'🔥'+pd.streak:'—'}</div></div>`;
   const allCells=Object.values(pd.cells).filter(d=>d.st!=='x');
   const nm=mN(pd),totC=allCells.length,bpct=totC?Math.round(nm/totC*100):0;
   document.getElementById('mpbar').innerHTML=totC?`<div class="mpbar-top"><span>${nm} of ${totC} cells mastered</span><span>${bpct}%</span></div><div class="mpbar-track"><div class="mpbar-fill" style="width:${bpct}%;"></div></div>`:'';
-  const lb=k=>{const[i,j]=k.split(',').map(Number);return`${i}\u00d7${j}=${i*j}`;};
+  const lb=k=>{const[i,j]=k.split(',').map(Number);return`${i}×${j}=${i*j}`;};
   const nm2=sChg.filter(c=>c.to==='m'),nr=sChg.filter(c=>c.to==='n'&&c.from!=='n'),lm=sChg.filter(c=>c.from==='m'&&(c.to==='l'||c.to==='n')),ns2=sChg.filter(c=>c.to==='s'&&c.from!=='s');
   let ch='';
-  if(nm2.length)ch+=`<div class="cg"><div class="ct">Newly mastered \ud83c\udf89</div><div class="chips">${nm2.map(c=>`<span class="ch chm">${lb(c.key)}</span>`).join('')}</div></div>`;
-  if(nr.length)ch+=`<div class="cg"><div class="ct">Nearly there \u2014 come back tomorrow \u2726</div><div class="chips">${nr.map(c=>`<span class="ch" style="background:#FEF3C7;color:#92400E;">${lb(c.key)}</span>`).join('')}</div></div>`;
-  if(lm.length)ch+=`<div class="cg"><div class="ct">Review slipped \u2014 back to practice</div><div class="chips">${lm.map(c=>`<span class="ch chrf">${lb(c.key)}</span>`).join('')}</div></div>`;
-  if(ns2.length)ch+=`<div class="cg"><div class="ct">Flagged as tricky \u2014 gets extra reps</div><div class="chips">${ns2.map(c=>`<span class="ch chs">${lb(c.key)}</span>`).join('')}</div></div>`;
+  if(nm2.length)ch+=`<div class="cg"><div class="ct">Newly mastered 🎉</div><div class="chips">${nm2.map(c=>`<span class="ch chm">${lb(c.key)}</span>`).join('')}</div></div>`;
+  if(nr.length)ch+=`<div class="cg"><div class="ct">Nearly there — come back tomorrow ✦</div><div class="chips">${nr.map(c=>`<span class="ch" style="background:#FEF3C7;color:#92400E;">${lb(c.key)}</span>`).join('')}</div></div>`;
+  if(lm.length)ch+=`<div class="cg"><div class="ct">Review slipped — back to practice</div><div class="chips">${lm.map(c=>`<span class="ch chrf">${lb(c.key)}</span>`).join('')}</div></div>`;
+  if(ns2.length)ch+=`<div class="cg"><div class="ct">Flagged as tricky — gets extra reps</div><div class="chips">${ns2.map(c=>`<span class="ch chs">${lb(c.key)}</span>`).join('')}</div></div>`;
+  if(gPromoted.length)ch+=`<div class="cg"><div class="ct">New facts unlocked 🔓</div><div class="chips">${gPromoted.map(k=>`<span class="ch" style="background:#EEF2FF;color:#3730A3;">${lb(k)}</span>`).join('')}</div></div>`;
   document.getElementById('rch').innerHTML=ch||'<div style="font-size:14px;color:#666;margin-top:8px;">No state changes this session.</div>';
   renderResultGrid();
   go('sr');
@@ -820,6 +1042,249 @@ function renderResultGrid(){
   </div>`;
   document.getElementById('rgridw').innerHTML=h;
 }
+// ══ PLACEMENT SPRINT (v7) ══════════════════════════════════════════
+// Replaces manual grid-marking. Unique facts (i<=j, tables 2-12) asked easiest-first.
+// Fast + correct (<3.5s) = known. Slow, wrong or skipped = practice pool.
+// Commutative mirror is auto-filled; the x1 tables are auto-marked known.
+// Player can stop anytime — everything unasked goes to the practice pool.
+let spList=[],spI=0,spT0=0,spRaf=null,spPrev=null,spDeb=null,spEntry=0;
+const SP_DL=7000,SP_FAST=3500;
+function spKnownCount(){return Object.values(PD[cur].cells).filter(d=>d.st==='m'&&!d.m).length;}
+function startSprint(){
+  initAudio();
+  // v7.1: never silently destroy progress. Confirm re-runs, snapshot current state,
+  // and facts the sprint never asks keep their previous record.
+  const had=Object.values(PD[cur].cells).some(d=>d.st!=='x');
+  if(had&&!confirm('Re-run the placement sprint?\n\nFacts you answer will be re-sorted. Facts already in progress that don\u2019t come up keep their record; brand-new facts join the practice pool.'))return;
+  spPrev=had?JSON.parse(JSON.stringify(PD[cur].cells)):null;
+  PD[cur].cells={};
+  for(let k=1;k<=12;k++){
+    for(const key of[`1,${k}`,`${k},1`]){
+      if(spPrev&&spPrev[key])PD[cur].cells[key]=JSON.parse(JSON.stringify(spPrev[key]));
+      else{const d=gd(key);d.st='m';d.m=false;}
+    }
+  }
+  spList=[];
+  for(let i=2;i<=12;i++)for(let j=i;j<=12;j++)spList.push([i,j]);
+  spList.sort((a,b)=>dw(a[0],a[1])-dw(b[0],b[1])||(a[0]*a[1])-(b[0]*b[1]));
+  spI=0;
+  document.getElementById('sphd').textContent=`${PLS.find(x=>x.id===cur).name} — placement sprint`;
+  const inp=document.getElementById('spin');
+  inp.onkeydown=e=>{if(e.key==='Enter')spSubmit();};
+  inp.oninput=e=>{
+    if(spI>=spList.length)return;
+    if(spDeb){clearTimeout(spDeb);spDeb=null;}
+    const[i,j]=spList[spI],ans=i*j;
+    // Debounced auto-submit; spEntry captures when the full answer was typed so the
+    // speed grading isn't penalized by the debounce delay.
+    if(e.target.value.length>=String(ans).length){spEntry=Date.now();spDeb=setTimeout(spSubmit,650);}
+  };
+  go('ssp');spNext();
+}
+function spBar(){
+  if(spRaf){cancelAnimationFrame(spRaf);spRaf=null;}
+  const el=document.getElementById('sptf'),t0=spT0;
+  function f(){
+    if(spT0!==t0)return;
+    const r=Math.max(0,1-(Date.now()-t0)/SP_DL);
+    el.style.width=(r*100)+'%';
+    if(r<=0){spMark('slow');return;}
+    spRaf=requestAnimationFrame(f);
+  }
+  spRaf=requestAnimationFrame(f);
+}
+function spMark(type){
+  if(spRaf){cancelAnimationFrame(spRaf);spRaf=null;}
+  const[i,j]=spList[spI],k1=`${i},${j}`,k2=`${j},${i}`;
+  const app=(k,known,wrong)=>{const d=gd(k);if(known){d.st='m';d.m=false;}else{d.st='l';d.m=true;if(wrong)d.cw=1;}};
+  if(type==='known'){app(k1,true);app(k2,true);}
+  else if(type==='wrong'){app(k1,false,true);app(k2,false,true);}
+  else{app(k1,false,false);app(k2,false,false);}
+  spI++;spNext();
+}
+function spNext(){
+  if(spI>=spList.length){spFinish();return;}
+  if(spDeb){clearTimeout(spDeb);spDeb=null;}
+  spEntry=0;
+  const[i,j]=spList[spI];
+  document.getElementById('spq').textContent=`${i} × ${j}`;
+  document.getElementById('spcnt').textContent=`${spI+1} / ${spList.length}`;
+  document.getElementById('spknown').textContent=`${spKnownCount()} facts known`;
+  document.getElementById('spfill').style.width=Math.round(spI/spList.length*100)+'%';
+  const inp=document.getElementById('spin');inp.value='';setTimeout(()=>inp.focus(),30);
+  document.getElementById('sptf').style.width='100%';
+  spT0=Date.now();spBar();
+}
+function spSubmit(){
+  if(spI>=spList.length)return;
+  const inp=document.getElementById('spin');
+  const v=parseInt(inp.value,10);
+  if(isNaN(v))return;
+  if(spDeb){clearTimeout(spDeb);spDeb=null;}
+  const[i,j]=spList[spI],ok=v===i*j,ms=(spEntry||Date.now())-spT0;
+  spEntry=0;
+  if(ok&&ms<=SP_FAST){sOK();spMark('known');}
+  else if(ok)spMark('slow');
+  else{sNG();spMark('wrong');}
+}
+function spSkip(){spMark('wrong');}
+function spStop(){
+  if(spRaf){cancelAnimationFrame(spRaf);spRaf=null;}
+  for(let x=spI;x<spList.length;x++){
+    const[i,j]=spList[x];
+    for(const key of[`${i},${j}`,`${j},${i}`]){
+      if(spPrev&&spPrev[key]){PD[cur].cells[key]=JSON.parse(JSON.stringify(spPrev[key]));continue;}
+      const d=gd(key);
+      if(d.st==='x'){d.st='l';d.m=true;}
+    }
+  }
+  spFinish();
+}
+function spFinish(){
+  if(spRaf){cancelAnimationFrame(spRaf);spRaf=null;}
+  if(spDeb){clearTimeout(spDeb);spDeb=null;}
+  spPrev=null;spT0=-1;
+  applyCap();
+  const pd=PD[cur];
+  for(const ms of MS){if(!pd.milestones[ms.id]&&ms.check(pd))pd.milestones[ms.id]=true;}
+  save(cur);goMo();
+}
+// ══ HEAD-TO-HEAD DUEL (v7) ═════════════════════════════════════════
+// Two players, one device. First buzz answers (keys A / L or tap). Wrong answer
+// hands a steal chance to the rival. 10 questions from the union of both practice pools.
+// Answers feed each player's own mastery record.
+let dSel=[],dPls=[],dScore=[0,0],dQi=0,dQs=[],dTurn=null,dSteal=false,dBzTmr=null,dAnsTmr=null,dBusy=false;
+const DQN=10;
+function goDuelSu(){dSel=[];renderDpick();go('sdsu');}
+function renderDpick(){
+  document.getElementById('dpick').innerHTML=PLS.map(p=>`<button class="ts-btn${dSel.includes(p.id)?' sel':''}" onclick="dTog('${p.id}')">${p.name}</button>`).join('');
+  document.getElementById('dgo').disabled=dSel.length!==2;
+}
+function dTog(id){
+  if(dSel.includes(id))dSel=dSel.filter(x=>x!==id);
+  else{dSel.push(id);if(dSel.length>2)dSel.shift();}
+  renderDpick();
+}
+function buildDuelQ(){
+  const set=new Set();
+  dPls.forEach(p=>Object.keys(PD[p.id].cells).forEach(k=>{const d=PD[p.id].cells[k];if(d&&d.st!=='x')set.add(k);}));
+  if(set.size<DQN){for(let i=2;i<=12;i++)for(let j=2;j<=12;j++)set.add(`${i},${j}`);}
+  return shuf([...set]).slice(0,DQN);
+}
+function duelStart(){
+  if(dSel.length!==2)return;
+  initAudio();
+  dPls=dSel.map(id=>PLS.find(p=>p.id===id));
+  dScore=[0,0];dQi=0;dQs=buildDuelQ();
+  go('sd');dShow();
+}
+function dHdr(){
+  document.getElementById('dsc1').innerHTML=`<span style="color:${dPls[0].col};filter:brightness(1.6);">${dPls[0].name}</span> ${dScore[0]}`;
+  document.getElementById('dsc2').innerHTML=`${dScore[1]} <span style="color:${dPls[1].col};filter:brightness(1.6);">${dPls[1].name}</span>`;
+  document.getElementById('dqn').textContent=`Q ${Math.min(dQi+1,DQN)}/${DQN}`;
+  document.getElementById('dpf').style.width=Math.round(dQi/DQN*100)+'%';
+}
+function dShow(){
+  if(dQi>=DQN){duelEnd();return;}
+  clearTimeout(dAnsTmr);
+  dTurn=null;dSteal=false;dBusy=false;dHdr();
+  const[i,j]=dQs[dQi].split(',').map(Number);
+  document.getElementById('dq').textContent=`${i} × ${j}`;
+  document.getElementById('dmsg').textContent='Buzz when you know it! (keys: A / L)';
+  document.getElementById('dagrid').style.display='none';
+  const b1=document.getElementById('db1'),b2=document.getElementById('db2');
+  [b1,b2].forEach((b,ix)=>{b.disabled=false;b.classList.remove('win');b.textContent=`${dPls[ix].name} — BUZZ (${ix?'L':'A'})`;});
+  document.getElementById('dbz').style.display='grid';
+  clearTimeout(dBzTmr);
+  dBzTmr=setTimeout(()=>{
+    if(dTurn===null&&!dBusy){dBusy=true;document.getElementById('dmsg').textContent=`No buzz — ${i} × ${j} = ${i*j}`;[b1,b2].forEach(b=>b.disabled=true);dQi++;setTimeout(dShow,1500);}
+  },10000);
+}
+function dBuzz(side){
+  if(dTurn!==null||dBusy||dQi>=DQN)return;
+  clearTimeout(dBzTmr);dTurn=side;sTick();
+  const[i,j]=dQs[dQi].split(',').map(Number);
+  const bz=[document.getElementById('db1'),document.getElementById('db2')];
+  bz.forEach(b=>b.disabled=true);bz[side].classList.add('win');
+  document.getElementById('dmsg').textContent=`${dPls[side].name}, pick your answer!`;
+  const ag=document.getElementById('dagrid');
+  ag.innerHTML=wrongs(i,j,4).map((o,k)=>`<button class="qo d${k+1}" onclick="dAns(this,${o})">${o}</button>`).join('');
+  ag.style.display='grid';
+  clearTimeout(dAnsTmr);
+  dAnsTmr=setTimeout(dAnsTimeout,10000);
+}
+// v7.1: answering (and stealing) is also on the clock — expiry counts as a wrong answer.
+function dAnsTimeout(){
+  if(dBusy||dTurn===null||dQi>=DQN)return;
+  const[i,j]=dQs[dQi].split(',').map(Number),correct=i*j;
+  recAns(dQs[dQi],false,null,false,dPls[dTurn].id);
+  sNG();
+  if(!dSteal){
+    dSteal=true;dTurn=1-dTurn;
+    document.getElementById('dmsg').textContent=`Too slow! Steal chance — ${dPls[dTurn].name}!`;
+    const bz=[document.getElementById('db1'),document.getElementById('db2')];
+    bz.forEach(b=>b.classList.remove('win'));bz[dTurn].classList.add('win');
+    dAnsTmr=setTimeout(dAnsTimeout,10000);
+  }else{
+    dBusy=true;
+    document.querySelectorAll('#dagrid .qo').forEach(b=>{b.onclick=null;if(+b.textContent===correct)b.classList.add('ok');});
+    document.getElementById('dmsg').textContent=`${i} × ${j} = ${correct}`;
+    dQi++;setTimeout(dShow,1500);
+  }
+}
+function dAns(btn,chosen){
+  if(dBusy||dTurn===null)return;
+  clearTimeout(dAnsTmr);
+  const[i,j]=dQs[dQi].split(',').map(Number),correct=i*j,ok=chosen===correct;
+  recAns(dQs[dQi],ok,null,false,dPls[dTurn].id);
+  if(ok){
+    dBusy=true;btn.classList.add('ok');sOK();
+    dScore[dTurn]++;dHdr();
+    document.querySelectorAll('#dagrid .qo').forEach(b=>b.onclick=null);
+    dQi++;setTimeout(dShow,1000);
+  }else{
+    btn.classList.add('ng');btn.onclick=null;btn.disabled=true;sNG();
+    if(!dSteal){
+      dSteal=true;dTurn=1-dTurn;
+      document.getElementById('dmsg').textContent=`Steal chance — ${dPls[dTurn].name}!`;
+      const bz=[document.getElementById('db1'),document.getElementById('db2')];
+      bz.forEach(b=>b.classList.remove('win'));bz[dTurn].classList.add('win');
+      dAnsTmr=setTimeout(dAnsTimeout,10000);
+    }else{
+      dBusy=true;
+      document.querySelectorAll('#dagrid .qo').forEach(b=>{b.onclick=null;if(+b.textContent===correct)b.classList.add('ok');});
+      document.getElementById('dmsg').textContent=`${i} × ${j} = ${correct}`;
+      dQi++;setTimeout(dShow,1500);
+    }
+  }
+}
+function duelEnd(abort){
+  clearTimeout(dBzTmr);clearTimeout(dAnsTmr);dBusy=true;
+  if(dQi>0){
+    dPls.forEach(p=>{
+      updateStreak(p.id);
+      const pd=PD[p.id];
+      for(const ms of MS){if(!pd.milestones[ms.id]&&ms.check(pd))pd.milestones[ms.id]=true;}
+      applyCap(p.id);
+    });
+  }
+  dPls.forEach(p=>save(p.id));
+  const[a,b]=dScore;
+  const msg=abort?'Duel ended':(a===b?`It's a tie — ${a} all!`:`🏆 ${dPls[a>b?0:1].name} wins ${Math.max(a,b)}–${Math.min(a,b)}!`);
+  document.getElementById('dq').textContent=msg;
+  document.getElementById('dagrid').style.display='none';
+  document.getElementById('dbz').style.display='none';
+  document.getElementById('dmsg').innerHTML=`<button class="fcb" onclick="duelStart()">⚔ Rematch</button> <button class="fcb" onclick="go('sw');renderWelcome();">Done</button>`;
+  if(!abort&&a!==b)sFan();
+}
+// Keyboard buzzers for duel mode.
+document.addEventListener('keydown',e=>{
+  const sd=document.getElementById('sd');
+  if(!sd||!sd.classList.contains('on'))return;
+  const k=e.key.toLowerCase();
+  if(k==='a')dBuzz(0);
+  else if(k==='l')dBuzz(1);
+});
 // ── Firebase config ───────────────────────────────────────────────
 const firebaseConfig = {
   apiKey: "AIzaSyCNcAIhl_8Ult44GonrJDBjQBhOilI90d8",
@@ -837,7 +1302,7 @@ const db = getDatabase(fbApp);
 
 // ── Save: writes to Firebase (primary) and localStorage (offline backup) ──
 function save(p){
-  const d={cells:{},sessions:PD[p].sessions,streak:PD[p].streak,lastPlayed:PD[p].lastPlayed,milestones:PD[p].milestones,timerSecs:PD[p].timerSecs,fcDeadline:PD[p].fcDeadline};
+  const d={cells:{},sessions:PD[p].sessions,streak:PD[p].streak,lastPlayed:PD[p].lastPlayed,milestones:PD[p].milestones,timerSecs:PD[p].timerSecs,fcDeadline:PD[p].fcDeadline,prizeBest:PD[p].prizeBest||0};
   Object.entries(PD[p].cells).forEach(([k,v])=>{if(v.st!=='x'||v.m)d.cells[k]=v;});
   // Write to Firebase
   set(ref(db,'players/'+p), d).catch(e=>console.warn('Firebase save failed:',e));
@@ -847,13 +1312,28 @@ function save(p){
 
 // ── Apply loaded data to in-memory PD object ──
 function applyData(pid, data){
-  if(data.cells)PD[pid].cells=data.cells;
+  if(data.cells){
+    // Normalize every loaded cell (Firebase drops empty arrays/nulls; old saves lacked fields).
+    for(const k in data.cells){
+      const d=data.cells[k];
+      if(!Array.isArray(d.rt))d.rt=[];
+      if(!Array.isArray(d.ccSids))d.ccSids=[];
+      if(d.mastAt===undefined)d.mastAt=null;
+      if(d.cc==null)d.cc=0;if(d.cw==null)d.cw=0;if(d.tc==null)d.tc=0;if(d.ta==null)d.ta=0;
+      if(!d.st)d.st='x';if(d.m===undefined)d.m=d.st!=='m';
+      if(d.q===undefined)d.q=false;
+    }
+    PD[pid].cells=data.cells;
+  }
   if(data.sessions)PD[pid].sessions=data.sessions;
   if(typeof data.streak==='number')PD[pid].streak=data.streak;
   if(data.lastPlayed)PD[pid].lastPlayed=data.lastPlayed;
   if(data.milestones)PD[pid].milestones=data.milestones;
   if(typeof data.timerSecs==='number')PD[pid].timerSecs=data.timerSecs;
-  if(typeof data.fcDeadline==='number'&&data.fcDeadline!==3300)PD[pid].fcDeadline=data.fcDeadline;
+  if(typeof data.prizeBest==='number')PD[pid].prizeBest=data.prizeBest;
+  // v7 migration: ignore legacy 3300 default, and ignore the old 2200 adult default
+  // stored for the younger kids so they pick up the new 5500 recall window.
+  if(typeof data.fcDeadline==='number'&&data.fcDeadline!==3300&&!(['zoe','sarah'].includes(pid)&&data.fcDeadline===2200))PD[pid].fcDeadline=data.fcDeadline;
 }
 
 // ── Load: tries Firebase first, falls back to localStorage ──
@@ -892,6 +1372,37 @@ async function load(){
   }
   renderWelcome();
 }
+
+// ── v7.1: last-resort crash recovery. If an uncaught error happens mid-game, show a
+// friendly "tap to continue" card that resumes at the current question instead of a
+// silent freeze that looks like a broken game to a child. ──
+window.addEventListener('error',ev=>{
+  try{
+    console.warn('Game error:',ev.message);
+    const sg=document.getElementById('sg');
+    if(!sg||!sg.classList.contains('on'))return;
+    if(document.getElementById('ccc').style.display==='flex')return;
+    const mso=document.getElementById('mso');
+    if(mso.style.display==='flex')return;
+    document.getElementById('mscard').innerHTML='<div style="font-size:48px;">😅</div><div style="font-size:16px;color:#fff;margin-top:10px;">Small hiccup — tap to keep playing</div>';
+    mso.dataset.next='next';
+    mso.style.display='flex';
+  }catch(e){}
+});
+
+// ── v7 CRITICAL: expose every function referenced by inline onclick handlers. ──
+// This script is an ES module, so nothing is global by default — without this
+// block every button in the game is dead. Must run BEFORE load() renders UI.
+Object.assign(window,{
+  selP,showCmp,hideCmp,renderWelcome,
+  sTog,clearSu,selAll,confirmSu,goSu,redoSu,
+  go,goMo,setTimer,startIntro,endSess,dismissMs,
+  ansQ,fcReady,fcSubmitAns,cccNext,togLis,
+  ll50,llFam,
+  startSprint,spSubmit,spSkip,spStop,
+  goDuelSu,dTog,duelStart,dBuzz,dAns,duelEnd
+});
+
 load();
 </script>
 </body>
